@@ -1,0 +1,62 @@
+姓名: 打造婷洁音乐APK
+
+在……之上:
+workflow_dispatch:
+推:
+路径:
+      - '*.zip'
+      - '**/*.zip'
+      - '.github/workflows/android.yml'
+
+招聘:
+建立:
+run-on: ubuntu-最新
+
+步骤:
+      - 姓名: 签出存储库
+uses: 操作/结帐@v4
+
+      - 姓名: 安装Java
+uses: 操作/设置-java@v4
+和……一起:
+分布: temurin
+java版: '17'
+
+      - 设置渐变: 设置渐变
+uses: gradle/操作/设置-gradle@v4
+
+      - name: 查找并提取项目ZIP
+壳: 猛击
+跑: |
+zip_FILE=$(find. -type f-name'*.zip'|head-n1)
+如果[-z现在我们可以看到一个]；则
+echo“未找到项目ZIP”
+出口1
+          fi
+mkdir-p项目
+没有任何的.现在我们可以看到一个-d 项目
+
+      - 姓名: 构建调试安装包
+壳: 猛击
+跑: |
+CD项目
+Gradle_DIR=$(find. -name build.Gradle-o-name build.Gradle.kts|head-n1)
+姓名[-z"$Gradle_DIR"]；则
+回声"ZIP中找不到Android Gradle项目"
+出口1
+Fi
+project_DIR=$(目录名“$Gradle_DIR”)
+CD"$PROJECT_DIR"
+如果[-f gradlew]；则
+chmod+x gradlew
+./gradlew装配调试
+其他
+gradle装配调试
+Fi
+
+      - 姓名: 上传安装包
+uses: 操作/上载工件@v4
+和……一起:
+姓名: 音乐-debug-appk 音乐-debug-appk 音乐-debug-appk 音乐-debug-appk
+路径: project/**/*.apk
+if-no-file-found: 错误
